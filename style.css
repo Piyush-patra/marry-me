@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e7,
+        #fff0f5
+    );
+
+    font-family: Georgia, serif;
+}
+
+.card {
+    width: 400px;
+
+    padding: 50px 30px;
+
+    text-align: center;
+
+    background-color: white;
+
+    border-radius: 30px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.heart {
+    font-size: 60px;
+
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d6336c;
+
+    font-size: 40px;
+
+    margin-bottom: 15px;
+}
+
+p {
+    color: #777;
+
+    font-size: 18px;
+
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 25px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+#yes {
+    background-color: #d6336c;
+
+    color: white;
+}
+
+#no {
+    background-color: #eee;
+    color: #555;
+
+    position: relative;
+
+    transition: transform 0.2s ease;
+}
+
+/* =========================================
+   FINAL PROPOSAL SCREEN
+   ========================================= */
+.final-screen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background: #090509;
+    color: white;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 2.5s ease;
+
+    z-index: 1000;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+.final-screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   FINAL MESSAGES
+   ========================================= */
+
+.message {
+    position: absolute;
+
+    max-width: 800px;
+
+    font-size: 32px;
+
+    line-height: 1.5;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+
+/* Message becomes visible */
+
+.message.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   FINAL "FOREVER" MESSAGE
+   ========================================= */
+
+.message-three {
+    font-size: 42px;
+
+    color: #ffd6e7;
+
+    text-shadow:
+        0 0 10px rgba(255, 150, 190, 0.6),
+        0 0 30px rgba(255, 100, 160, 0.4);
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .message {
+        font-size: 24px;
+
+        padding: 20px;
+    }
+
+    .message-three {
+        font-size: 32px;
+    }
+
+}
+
+/* =========================================
+   CELEBRATION CONTAINER
+   ========================================= */
+
+.celebration {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 2000;
+}
+
+
+/* =========================================
+   CONFETTI
+   ========================================= */
+
+.confetti {
+    position: absolute;
+
+    top: -20px;
+
+    width: 10px;
+    height: 18px;
+
+    border-radius: 2px;
+
+    animation: confettiFall 3s linear forwards;
+}
+
+
+@keyframes confettiFall {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   FLOATING HEARTS
+   ========================================= */
+
+.floating-heart {
+    position: absolute;
+
+    bottom: -50px;
+
+    animation: heartFloat 4s ease-out forwards;
+}
+
+
+@keyframes heartFloat {
+
+    0% {
+        transform:
+            translateY(0)
+            scale(0.5);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            scale(1.2);
+
+        opacity: 0;
+    }
+
+}
